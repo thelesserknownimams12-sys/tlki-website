@@ -407,6 +407,12 @@
             listEl.innerHTML = html;
             listEl.querySelectorAll('.progress-fill').forEach(function(bar) { bar.style.width = bar.style.width; });
             listEl.querySelectorAll('.fade-in').forEach(function(el) { el.classList.add('visible'); });
+            var primary = cList[0];
+            if (primary) {
+              var pGoalStr = primary.goal === 145000 ? '₹1.45 lakh' : '₹' + (primary.goal || 0).toLocaleString('en-IN');
+              var pBadgeText = '₹' + (primary.funded || 0).toLocaleString('en-IN') + ' collected out of ' + pGoalStr;
+              document.querySelectorAll('.qr-collection-badge').forEach(function(el) { el.textContent = pBadgeText; });
+            }
           }
         }
       }).catch(function() {});

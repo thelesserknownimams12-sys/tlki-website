@@ -155,6 +155,21 @@
           setTimeout(function() { toast.classList.remove('show'); }, 1500);
         });
       });
+      fetch('https://tlki-hadiths-default-rtdb.firebaseio.com/campaigns.json')
+        .then(function(r) { return r.json(); })
+        .then(function(data) {
+          if (data && typeof data === 'object') {
+            var keys = Object.keys(data);
+            if (keys.length > 0) {
+              var c = data[keys[0]];
+              if (c) {
+                var goalStr = c.goal === 145000 ? '₹1.45 lakh' : '₹' + (c.goal || 0).toLocaleString('en-IN');
+                var badgeText = '₹' + (c.funded || 0).toLocaleString('en-IN') + ' collected out of ' + goalStr;
+                document.querySelectorAll('.qr-collection-badge').forEach(function(el) { el.textContent = badgeText; });
+              }
+            }
+          }
+        }).catch(function() {});
     })();
   </script>
 </body>

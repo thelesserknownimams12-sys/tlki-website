@@ -157,6 +157,7 @@
       <div class="tabs" id="tabBar">
         <button class="tab on" data-tab="hadiths">Hadiths</button>
         <button class="tab" data-tab="majalis">Majalis</button>
+        <button class="tab" data-tab="donations">Donations / Khamsa</button>
       </div>
 
       <!-- HADITHS -->
@@ -196,6 +197,29 @@
           </div>
         </div>
         <table class="tbl"><thead><tr><th>Poster</th><th>Imam</th><th>Title</th><th>Dates</th><th>Status</th><th>YT</th><th>Actions</th></tr></thead><tbody id="mtb"></tbody></table>
+      </div>
+
+      <!-- DONATIONS / KHAMSA -->
+      <div class="pane" id="pane-donations">
+        <div class="stats">
+          <div class="st"><div class="st-n" id="dStatFunded">—</div><div class="st-l">Collected (₹)</div></div>
+          <div class="st"><div class="st-n" id="dStatGoal">—</div><div class="st-l">Target (₹)</div></div>
+          <div class="st"><div class="st-n" id="dStatPct">—</div><div class="st-l">Funded</div></div>
+          <div class="st"><div class="st-n" id="dStatStatus">—</div><div class="st-l">Status</div></div>
+        </div>
+        <div style="background:#111;border:1px solid #C8A96A22;border-radius:10px;padding:24px;max-width:640px">
+          <h3 style="font-family:'Playfair Display',serif;font-size:18px;color:#C8A96A;margin-bottom:6px">Upcoming Khamsa — Donation Tracker</h3>
+          <p style="font-size:12px;color:#777;margin-bottom:18px">Update the collected amount and target amount below. Changes sync immediately to the Homepage, Support page, and Contribute page.</p>
+          <div class="fg"><label>Campaign Title</label><input id="dTitle" placeholder="Upcoming Khamsa — 10th to 14th of December"></div>
+          <div class="fg"><label>Description</label><textarea id="dDesc" rows="3" placeholder="Our next 5-day Khamsa majalis series..."></textarea></div>
+          <div class="row2">
+            <div class="fg"><label>Total Collected Till Now (₹)</label><input type="number" id="dFunded" min="0" step="1" placeholder="0"><div class="hint">Enter amount in ₹ (e.g. 25000)</div></div>
+            <div class="fg"><label>Target Amount (₹)</label><input type="number" id="dGoal" min="1" step="1" placeholder="145000"><div class="hint">Enter target in ₹ (e.g. 145000)</div></div>
+          </div>
+          <div class="fg"><label>Status</label><select id="dStatus"><option value="upcoming">Upcoming</option><option value="active">Active</option><option value="completed">Completed</option></select></div>
+          <div id="dPreview" style="font-size:13px;color:#C8A96A;background:#0a0a0a;border:1px solid #222;border-radius:6px;padding:10px 14px;margin-bottom:16px">Preview: ₹0 collected out of ₹1.45 lakh (0% funded)</div>
+          <button class="btn-save" id="dSaveBtn" onclick="saveDonation()">Save Donation Settings</button>
+        </div>
       </div>
     </div>
   </div>
@@ -289,7 +313,7 @@
     document.getElementById('loginPass').addEventListener('keydown',function(e){if(e.key==='Enter')tryLogin()});
     document.getElementById('loginEmail').addEventListener('keydown',function(e){if(e.key==='Enter')tryLogin()});
 
-    function loadAll(){loadH();loadM()}
+    function loadAll(){loadH();loadM();loadD()}
 
     // ===== HADITHS =====
     function loadH(){
@@ -417,6 +441,72 @@
       }}
     function delM(k){if(!confirm('Delete this majlis?'))return;if(k.indexOf('seed_')===0){mData=mData.filter(function(m){return m._key!==k});renderM();toast('Removed from local data');return}db.ref('majalis/'+k).remove().then(function(){toast('Deleted');loadM()}).catch(function(e){toast(e.message,1)})}
     window.editM=editMa;window.viewM=viewM;window.delM=delM;window.openAddM=openAddM;window.saveM=saveM;window.syncMajalis=syncMajalis;
+
+    // ===== DONATIONS / KHAMSA =====
+    var currentCampaignKey='khamsa_main';
+    function formatGoalDisplay(g){
+      if(g===145000)return '₹1.45 lakh';
+      return '₹'+Number(g||0).toLocaleString('en-IN');
+    }
+    function updateDonationPreview(){
+      var f=parseInt(document.getElementById('dFunded').value,10)||0;
+      var g=parseInt(document.getElementById('dGoal').value,10)||145000;
+      var pct=g>0?Math.round(f/g*100):0;
+      var st=document.getElementById('dStatus').value||'upcoming';
+      document.getElementById('dStatFunded').textContent='₹'+f.toLocaleString('en-IN');
+      document.getElementById('dStatGoal').textContent='₹'+g.toLocaleString('en-IN');
+      document.getElementById('dStatPct').textContent=pct+'%';
+      document.getElementById('dStatStatus').textContent=st.charAt(0).toUpperCase()+st.slice(1);
+      document.getElementById('dPreview').textContent='Preview: ₹'+f.toLocaleString('en-IN')+' collected out of '+formatGoalDisplay(g)+' ('+pct+'% funded)';
+    }
+    function loadD(){
+      var def={title:'Upcoming Khamsa — 10th to 14th of December',description:'Our next 5-day Khamsa majalis series will be held from 10th to 14th of December. Contributions directly support hall arrangements, speaker hadiya, audiovisual broadcasting, and educational literature distribution.',funded:0,goal:145000,status:'upcoming'};
+      db.ref('campaigns').once('value').then(function(s){
+        var d=s.val();
+        var item=def;
+        if(d&&typeof d==='object'){
+          var keys=Object.keys(d);
+          if(keys.length>0){
+            currentCampaignKey=keys[0];
+            item=Object.assign({},def,d[currentCampaignKey]);
+          }
+        }
+        document.getElementById('dTitle').value=item.title||'';
+        document.getElementById('dDesc').value=item.description||'';
+        document.getElementById('dFunded').value=item.funded!==undefined?item.funded:0;
+        document.getElementById('dGoal').value=item.goal||145000;
+        document.getElementById('dStatus').value=item.status||'upcoming';
+        updateDonationPreview();
+      }).catch(function(){
+        document.getElementById('dTitle').value=def.title;
+        document.getElementById('dDesc').value=def.description;
+        document.getElementById('dFunded').value=def.funded;
+        document.getElementById('dGoal').value=def.goal;
+        document.getElementById('dStatus').value=def.status;
+        updateDonationPreview();
+      });
+    }
+    function saveDonation(){
+      var ti=document.getElementById('dTitle').value.trim()||'Upcoming Khamsa — 10th to 14th of December';
+      var ds=document.getElementById('dDesc').value.trim();
+      var f=parseInt(document.getElementById('dFunded').value,10);if(isNaN(f)||f<0)f=0;
+      var g=parseInt(document.getElementById('dGoal').value,10);if(isNaN(g)||g<1)g=145000;
+      var st=document.getElementById('dStatus').value||'upcoming';
+      var b=document.getElementById('dSaveBtn');b.textContent='Saving...';b.disabled=true;
+      db.ref('campaigns/'+currentCampaignKey).set({title:ti,description:ds,funded:f,goal:g,status:st}).then(function(){
+        toast('Donation settings saved & live!');
+        updateDonationPreview();
+        b.textContent='Save Donation Settings';b.disabled=false;
+      }).catch(function(e){
+        toast('Error: '+e.message,1);
+        b.textContent='Save Donation Settings';b.disabled=false;
+      });
+    }
+    ['dFunded','dGoal','dStatus'].forEach(function(id){
+      document.getElementById(id).addEventListener('input',updateDonationPreview);
+      document.getElementById(id).addEventListener('change',updateDonationPreview);
+    });
+    window.saveDonation=saveDonation;
 
     document.addEventListener('keydown',function(e){if(e.key==='Escape'){closeMdl('hMdl');closeMdl('mMdl');closeMdl('dMdl')}});
     ['hMdl','mMdl','dMdl'].forEach(function(id){document.getElementById(id).addEventListener('click',function(e){if(e.target===this)closeMdl(id)})});
