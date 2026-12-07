@@ -7,14 +7,15 @@
   <link rel="icon" type="image/jpeg" href="assets/tlki-logo.jpeg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Playfair+Display:wght@400;500;600&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Playfair+Display:wght@400;500;600&family=Inter:wght@300;400;500&display=swap" rel="stylesheet" media="print" onload="this.media=\'all\'">
+  <noscript><link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Playfair+Display:wght@400;500;600&family=Inter:wght@300;400;500&display=swap" rel="stylesheet"></noscript>
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
 
   <nav class="nav">
     <a href="index.html" class="nav-logo">
-      <img src="assets/tlki-logo.jpeg" alt="TLKI" class="nav-logo-img">
+      <img src="assets/tlki-logo.webp" alt="TLKI" class="nav-logo-img" width="40" height="40" fetchpriority="high">
       <span class="nav-logo-text">THE LESSER KNOWN IMAMS (as)</span>
       <span class="nav-logo-text-short">TLKI (as)</span>
     </a>
@@ -79,23 +80,19 @@
     </div>
   </footer>
 
-  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
-  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
   <script src="script.js"></script>
 
   <script>
     (function() {
-      var firebaseConfig = {
-        apiKey: "AIzaSyBCZskOsHR9ij30pNrmzuxbs4P6cQMl5dg",
-        authDomain: "tlki-hadiths.firebaseapp.com",
-        databaseURL: "https://tlki-hadiths-default-rtdb.firebaseio.com",
-        projectId: "tlki-hadiths",
-        storageBucket: "tlki-hadiths.firebasestorage.app",
-        messagingSenderId: "792477774090",
-        appId: "1:792477774090:web:7cc8718e5ae8f060d70af3"
-      };
-      firebase.initializeApp(firebaseConfig);
-      var db = firebase.database();
+      function escapeHtml(str) {
+        if (!str) return '';
+        return String(str)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      }
 
       function extractYouTubeId(url) {
         if (!url) return null;
@@ -112,38 +109,38 @@
         var statusLabel = (m.status || 'upcoming').charAt(0).toUpperCase() + (m.status || 'upcoming').slice(1);
         var html = '';
         if (m.posterUrl) {
-          html += '<img src="' + m.posterUrl + '" alt="' + (m.title||'') + '" class="majalis-detail-poster" onerror="this.style.display=\'none\'">';
+          html += '<img src="' + escapeHtml(m.posterUrl) + '" alt="' + escapeHtml(m.title||'') + '" class="majalis-detail-poster" onerror="this.style.display=\'none\'">';
         }
-        html += '<span class="majalis-detail-badge ' + statusClass + '">' + statusLabel + '</span>';
-        html += '<h1 class="majalis-detail-title">' + (m.title || 'Majlis') + '</h1>';
-        if (m.imam) html += '<div class="majalis-detail-imam">' + m.imam + '</div>';
+        html += '<span class="majalis-detail-badge ' + escapeHtml(statusClass) + '">' + escapeHtml(statusLabel) + '</span>';
+        html += '<h1 class="majalis-detail-title">' + escapeHtml(m.title || 'Majlis') + '</h1>';
+        if (m.imam) html += '<div class="majalis-detail-imam">' + escapeHtml(m.imam) + '</div>';
         html += '<div class="majalis-detail-meta">';
         if (m.startDate) {
-          html += '<div class="majalis-detail-meta-item"><div class="majalis-detail-meta-label">Date</div><div class="majalis-detail-meta-value">' + m.startDate;
-          if (m.endDate && m.endDate !== m.startDate) html += ' → ' + m.endDate;
+          html += '<div class="majalis-detail-meta-item"><div class="majalis-detail-meta-label">Date</div><div class="majalis-detail-meta-value">' + escapeHtml(m.startDate);
+          if (m.endDate && m.endDate !== m.startDate) html += ' → ' + escapeHtml(m.endDate);
           html += '</div></div>';
         }
         if (m.hijri) {
-          html += '<div class="majalis-detail-meta-item"><div class="majalis-detail-meta-label">Islamic Date</div><div class="majalis-detail-meta-value">' + m.hijri + '</div></div>';
+          html += '<div class="majalis-detail-meta-item"><div class="majalis-detail-meta-label">Islamic Date</div><div class="majalis-detail-meta-value">' + escapeHtml(m.hijri) + '</div></div>';
         }
         html += '</div>';
         if (m.description) {
-          html += '<div class="majalis-detail-desc">' + m.description + '</div>';
+          html += '<div class="majalis-detail-desc">' + escapeHtml(m.description) + '</div>';
         }
         if (m.youtubeUrl) {
           var ytId = extractYouTubeId(m.youtubeUrl);
           if (ytId) {
-            html += '<div class="majalis-detail-video"><iframe src="https://www.youtube.com/embed/' + ytId + '" allowfullscreen loading="lazy"></iframe></div>';
+            html += '<div class="majalis-detail-video"><iframe src="https://www.youtube.com/embed/' + encodeURIComponent(ytId) + '" allowfullscreen loading="lazy"></iframe></div>';
           }
         }
         if (m.speaker) {
-          html += '<div class="majalis-detail-speaker"><div class="majalis-detail-speaker-label">Speaker</div><div class="majalis-detail-speaker-name">' + m.speaker + '</div></div>';
+          html += '<div class="majalis-detail-speaker"><div class="majalis-detail-speaker-label">Speaker</div><div class="majalis-detail-speaker-name">' + escapeHtml(m.speaker) + '</div></div>';
         }
         if (m.location) {
-          html += '<div style="font-size:14px;color:var(--text-dim);margin-bottom:20px"><strong style="color:var(--gold)">Location:</strong> ' + m.location + '</div>';
+          html += '<div style="font-size:14px;color:var(--text-dim);margin-bottom:20px"><strong style="color:var(--gold)">Location:</strong> ' + escapeHtml(m.location) + '</div>';
         }
         if (m.detail) {
-          html += '<div style="font-size:14px;color:var(--text-dim);margin-top:16px;padding:14px 18px;background:var(--bg-card);border-radius:var(--radius-md);border:1px solid var(--border)">' + m.detail + '</div>';
+          html += '<div style="font-size:14px;color:var(--text-dim);margin-top:16px;padding:14px 18px;background:var(--bg-card);border-radius:var(--radius-md);border:1px solid var(--border)">' + escapeHtml(m.detail) + '</div>';
         }
         document.getElementById('majalisContent').innerHTML = html;
         document.title = (m.title || 'Majlis') + ' — TLKI';
@@ -172,8 +169,7 @@
         var idx = parseInt(id.replace('seed_',''));
         renderMajalis(SEED_MAJALIS[idx]);
       } else {
-        db.ref('majalis/' + id).once('value').then(function(snap) {
-          var m = snap.val();
+        tlkiFetchRTDB('majalis/' + encodeURIComponent(id)).then(function(m) {
           if (m) { m._key = id; renderMajalis(m); }
           else {
             var found = null;

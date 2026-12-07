@@ -11,8 +11,8 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="dns-prefetch" href="https://fonts.googleapis.com">
   <link rel="dns-prefetch" href="https://fonts.gstatic.com">
-  <link rel="dns-prefetch" href="https://www.gstatic.com">
-  <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Playfair+Display:wght@400;500;600&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Playfair+Display:wght@400;500;600&family=Inter:wght@300;400;500&display=swap" rel="stylesheet" media="print" onload="this.media=\'all\'">
+  <noscript><link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Playfair+Display:wght@400;500;600&family=Inter:wght@300;400;500&display=swap" rel="stylesheet"></noscript>
   <link rel="stylesheet" href="styles.css">
   <style>
     .articles-page { padding: 80px 0; min-height: 100vh; }
@@ -62,7 +62,7 @@
 
   <nav class="nav">
     <a href="index.html" class="nav-logo">
-      <img src="assets/tlki-logo.jpeg" alt="TLKI" class="nav-logo-img">
+      <img src="assets/tlki-logo.webp" alt="TLKI" class="nav-logo-img" width="40" height="40" fetchpriority="high">
       <span class="nav-logo-text">THE LESSER KNOWN IMAMS (as)</span>
       <span class="nav-logo-text-short">TLKI (as)</span>
     </a>
@@ -139,24 +139,10 @@
     </div>
   </footer>
 
-  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
-  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
   <script src="articles-data.js"></script>
   <script src="script.js"></script>
   <script>
     (function() {
-      var firebaseConfig = {
-        apiKey: "AIzaSyBCZskOsHR9ij30pNrmzuxbs4P6cQMl5dg",
-        authDomain: "tlki-hadiths.firebaseapp.com",
-        databaseURL: "https://tlki-hadiths-default-rtdb.firebaseio.com",
-        projectId: "tlki-hadiths",
-        storageBucket: "tlki-hadiths.firebasestorage.app",
-        messagingSenderId: "792477774090",
-        appId: "1:792477774090:web:7cc8718e5ae8f060d70af3"
-      };
-      firebase.initializeApp(firebaseConfig);
-      var db = firebase.database();
-
       var grid = document.getElementById('articlesGrid');
       var filterEl = document.getElementById('articlesFilter');
       var ARTICLES_LIVE = typeof ARTICLES !== 'undefined' ? ARTICLES : [];
@@ -271,8 +257,7 @@
       renderFilters();
       renderArticles();
 
-      db.ref('articles').once('value').then(function(snap) {
-        var data = snap.val();
+      tlkiFetchRTDB('articles').then(function(data) {
         if (data && typeof data === 'object') {
           var map = {};
           (typeof ARTICLES !== 'undefined' ? ARTICLES : []).forEach(function(a) {

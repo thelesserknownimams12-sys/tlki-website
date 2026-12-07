@@ -10,15 +10,15 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="dns-prefetch" href="https://fonts.googleapis.com">
   <link rel="dns-prefetch" href="https://fonts.gstatic.com">
-  <link rel="dns-prefetch" href="https://www.gstatic.com">
-  <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Playfair+Display:wght@400;500;600&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Playfair+Display:wght@400;500;600&family=Inter:wght@300;400;500&display=swap" rel="stylesheet" media="print" onload="this.media=\'all\'">
+  <noscript><link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Playfair+Display:wght@400;500;600&family=Inter:wght@300;400;500&display=swap" rel="stylesheet"></noscript>
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
 
   <nav class="nav" id="mainNav">
     <a href="#hero" class="nav-logo">
-      <img src="assets/tlki-logo.jpeg" alt="TLKI" class="nav-logo-img">
+      <img src="assets/tlki-logo.webp" alt="TLKI" class="nav-logo-img" width="40" height="40" fetchpriority="high">
       <span class="nav-logo-text">THE LESSER KNOWN IMAMS (as)</span>
       <span class="nav-logo-text-short">TLKI (as)</span>
     </a>
@@ -192,7 +192,7 @@
           <div class="qr-section">
             <p class="qr-label">Scan to contribute via UPI / QR:</p>
             <div class="qr-placeholder">
-              <img src="assets/barcode.png" alt="Scan to Contribute" class="qr-img">
+              <img src="assets/barcode.webp" alt="Scan to Contribute" class="qr-img" width="220" height="206" loading="lazy" decoding="async">
             </div>
             <div class="qr-collection-badge">₹0 collected out of ₹1.45 lakh</div>
             <p class="qr-bank-name">RISE TOGETHER WELFARE TRUST</p>
@@ -263,8 +263,6 @@
   </footer>
 
   <script src="hadiths-data.js"></script>
-  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
-  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
   <script src="script.js"></script>
   <script>
     function copyUPI(btn) {
@@ -299,18 +297,6 @@
           .replace(/"/g, '&quot;')
           .replace(/'/g, '&#39;');
       }
-
-      var firebaseConfig = {
-        apiKey: "AIzaSyBCZskOsHR9ij30pNrmzuxbs4P6cQMl5dg",
-        authDomain: "tlki-hadiths.firebaseapp.com",
-        databaseURL: "https://tlki-hadiths-default-rtdb.firebaseio.com",
-        projectId: "tlki-hadiths",
-        storageBucket: "tlki-hadiths.firebasestorage.app",
-        messagingSenderId: "792477774090",
-        appId: "1:792477774090:web:7cc8718e5ae8f060d70af3"
-      };
-      firebase.initializeApp(firebaseConfig);
-      var db = firebase.database();
 
       function extractYouTubeId(url) {
         if (!url) return null;
@@ -351,8 +337,7 @@
 
       renderHub();
 
-      db.ref('hadiths').once('value').then(function(snap) {
-        var data = snap.val();
+      tlkiFetchRTDB('hadiths').then(function(data) {
         if (data && typeof data === 'object') {
           var map = {};
           (typeof HADITHS !== 'undefined' ? HADITHS : []).forEach(function(h) {
@@ -373,8 +358,7 @@
       }).catch(function() {});
 
       // ===== CAMPAIGNS =====
-      db.ref('campaigns').once('value').then(function(snap) {
-        var data = snap.val();
+      tlkiFetchRTDB('campaigns').then(function(data) {
         if (data && typeof data === 'object') {
           var cList = Object.keys(data).map(function(k) { var c = data[k]; c._key = k; return c; });
           var listEl = document.getElementById('campaignsList');
@@ -456,8 +440,7 @@
 
       renderMajalis(majalisData);
 
-      db.ref('majalis').once('value').then(function(snap) {
-        var data = snap.val();
+      tlkiFetchRTDB('majalis').then(function(data) {
         if (data && typeof data === 'object') {
           var items = Object.keys(data).map(function(k) { var m = data[k]; m._key = k; return m; });
           if (items.length > 0) {

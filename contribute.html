@@ -8,7 +8,8 @@
   <link rel="icon" type="image/jpeg" href="assets/tlki-logo.jpeg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Playfair+Display:wght@400;500;600&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Playfair+Display:wght@400;500;600&family=Inter:wght@300;400;500&display=swap" rel="stylesheet" media="print" onload="this.media=\'all\'">
+  <noscript><link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Playfair+Display:wght@400;500;600&family=Inter:wght@300;400;500&display=swap" rel="stylesheet"></noscript>
   <link rel="stylesheet" href="styles.css">
   <style>
     .contribute-page { padding: 80px 0; background: var(--bg-dark); min-height: 80vh; }
@@ -45,7 +46,7 @@
 
   <nav class="nav">
     <a href="index.html" class="nav-logo">
-      <img src="assets/tlki-logo.jpeg" alt="TLKI" class="nav-logo-img">
+      <img src="assets/tlki-logo.webp" alt="TLKI" class="nav-logo-img" width="40" height="40" fetchpriority="high">
       <span class="nav-logo-text">THE LESSER KNOWN IMAMS (as)</span>
       <span class="nav-logo-text-short">TLKI (as)</span>
     </a>
@@ -96,7 +97,7 @@
           <p class="copy-toast" id="copyToast">Copied!</p>
         </div>
         <div class="contribute-qr-wrap">
-          <img src="assets/barcode.png" alt="Scan to Contribute" class="contribute-qr-img">
+          <img src="assets/barcode.webp" alt="Scan to Contribute" class="contribute-qr-img" width="220" height="206" loading="lazy" decoding="async">
           <div class="qr-collection-badge">₹0 collected out of ₹1.45 lakh</div>
           <p class="contribute-qr-label">Scan to contribute</p>
         </div>
@@ -155,9 +156,7 @@
           setTimeout(function() { toast.classList.remove('show'); }, 1500);
         });
       });
-      fetch('https://tlki-hadiths-default-rtdb.firebaseio.com/campaigns.json')
-        .then(function(r) { return r.json(); })
-        .then(function(data) {
+      tlkiFetchRTDB('campaigns').then(function(data) {
           if (data && typeof data === 'object') {
             var keys = Object.keys(data);
             if (keys.length > 0) {

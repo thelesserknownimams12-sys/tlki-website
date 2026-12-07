@@ -69,4 +69,50 @@
     clearTimeout(rTimer);
     rTimer = setTimeout(function () { if (window.innerWidth > 768) closeMenu(); }, 150);
   });
+
+  // Lightweight Firebase RTDB REST helper with 60s sessionStorage cache (replaces 200KB+ Firebase SDK on public pages)
+  var RTDB_BASE = 'https://tlki-hadiths-default-rtdb.firebaseio.com/';
+  window.tlkiFetchRTDB = function (node) {
+    var cacheKey = 'tlki_rtdb_' + node;
+    try {
+      var cached = sessionStorage.getItem(cacheKey);
+      if (cached) {
+        var parsed = JSON.parse(cached);
+        if (parsed && (Date.now() - parsed.ts < 60000)) {
+          return Promise.resolve(parsed.data);
+        }
+      }
+    } catch (e) {}
+    return fetch(RTDB_BASE + node + '.json')
+      .then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (data) {
+        try {
+          if (data !== null) {
+            sessionStorage.setItem(cacheKey, JSON.stringify({ ts: Date.now(), data: data }));
+          }
+        } catch (e) {}
+        return data;
+      });
+  };
+
+  // Instant navigation: prefetch internal .html pages on hover/touchstart
+  var prefetched = {};
+  function prefetchLink(href) {
+    if (!href || prefetched[href] || href.indexOf('http') === 0 || href.indexOf('#') === 0) return;
+    if (href.indexOf('.html') === -1) return;
+    prefetched[href] = true;
+    var link = document.createElement('link');
+    link.rel = 'prefetch';
+    link.href = href;
+    link.as = 'document';
+    document.head.appendChild(link);
+  }
+  document.addEventListener('pointerenter', function (e) {
+    var a = e.target && e.target.closest ? e.target.closest('a[href]') : null;
+    if (a) prefetchLink(a.getAttribute('href'));
+  }, true);
+  document.addEventListener('touchstart', function (e) {
+    var a = e.target && e.target.closest ? e.target.closest('a[href]') : null;
+    if (a) prefetchLink(a.getAttribute('href'));
+  }, { passive: true, capture: true });
 })();
