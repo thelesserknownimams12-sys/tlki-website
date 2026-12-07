@@ -42,12 +42,12 @@ var HADITHS = [
   {
     "id": 5,
     "imam": "الإمام الرضا عليه السلام",
-    "imamEn": "Imam Rida (as)",
+    "imamEn": "Imam Reza (as)",
     "slug": "rida",
     "hadith": "Silence is wisdom — and the one who abandons it shall never find companionship.",
     "hadithAr": "الصَّمْتُ حِكْمَةٌ — وَمَنْ تَرَكَهُ لَمْ يَجِدْ أَنِيساً",
-    "narrator": "Imam Ali al-Rida (as)",
-    "reference": "Uyoon al-Akhbaar al-Rida (as), Vol. 2, p. 31"
+    "narrator": "Imam Ali al-Reza (as)",
+    "reference": "Uyoon al-Akhbaar al-Reza (as), Vol. 2, p. 31"
   },
   {
     "id": 6,
@@ -172,31 +172,31 @@ var HADITHS = [
   {
     "id": 18,
     "imam": "الإمام الرضا عليه السلام",
-    "imamEn": "Imam Rida (as)",
+    "imamEn": "Imam Reza (as)",
     "slug": "rida",
-    "hadith": "Al-Hasan ibn al-Jahm reports: I heard Imam al-Rida (a.s.) say: 'No believer composes a couplet in our glory through which he praises our virtues, except that Allah, the Exalted, builds for him a city in Paradise seven times vaster than this world, visited by every proximate angel and commissioned Messenger.'",
+    "hadith": "Al-Hasan ibn al-Jahm reports: I heard Imam al-Reza (a.s.) say: 'No believer composes a couplet in our glory through which he praises our virtues, except that Allah, the Exalted, builds for him a city in Paradise seven times vaster than this world, visited by every proximate angel and commissioned Messenger.'",
     "hadithAr": "عَنِ الْحَسَنِ بْنِ الْجَهْمِ قَالَ سَمِعْتُ الرِّضَا (عَلَيْهِ السَّلَامُ) يَقُولُ: مَا قَالَ فِينَا مُؤْمِنٌ شِعْراً يَمْدَحُنَا بِهِ إِلَّا بَنَى اللَّهُ تَعَالَى لَهُ مَدِينَةً فِي الْجَنَّةِ أَوْسَعَ مِنَ الدُّنْيَا سَبْعَ مَرَّاتٍ، يَزُورُهُ فِيهَا كُلُّ مَلَكٍ مُقَرَّبٍ وَ كُلُّ نَبِيٍّ مُرْسَلٍ.",
-    "narrator": "Al-Hasan ibn al-Jahm from Imam al-Rida (as)",
+    "narrator": "Al-Hasan ibn al-Jahm from Imam al-Reza (as)",
     "reference": "Oyoon Akhbaar al-Reza (as), Vol. 1, p. 7, H. 3"
   },
   {
     "id": 19,
     "imam": "الإمام الرضا عليه السلام",
-    "imamEn": "Imam Rida (as)",
+    "imamEn": "Imam Reza (as)",
     "slug": "rida",
-    "hadith": "Al-Hasan ibn Ali al-Washsha narrates: Imam al-Rida (a.s.) informed me on the very day of the death of Ali ibn Abi Hamzah al-Bata'ini (who denied the Imamate of Imam al-Rida): 'The two angels of the grave questioned him about his Lord, Prophet, and Imams. When asked about who followed Imam Musa al-Kazim (a.s.), he stammered in denial. They struck him with a rod of fire and ignited his grave until the Day of Resurrection.' Letters from Kufa arrived shortly after confirming his death on that precise hour.",
+    "hadith": "Al-Hasan ibn Ali al-Washsha narrates: Imam al-Reza (a.s.) informed me on the very day of the death of Ali ibn Abi Hamzah al-Bata'ini (who denied the Imamate of Imam al-Reza): 'The two angels of the grave questioned him about his Lord, Prophet, and Imams. When asked about who followed Imam Musa al-Kazim (a.s.), he stammered in denial. They struck him with a rod of fire and ignited his grave until the Day of Resurrection.' Letters from Kufa arrived shortly after confirming his death on that precise hour.",
     "hadithAr": "وَ دَخَلَا عَلَیْهِ مَلَكَا الْقَبْرِ فَسَأَلَاهُ مَنْ رَبُّكَ فَقَالَ اللَّهُ، ثُمَّ قَالا مَنْ نَبِیُّكَ فَقَالَ مُحَمَّدٌ، فَقَالا مَنْ وَلِیُّكَ... فَقَالا: ثُمَّ مَنْ؟ قَالَ: مُوسَی بْنُ جَعْفَرٍ. قَالا: ثُمَّ مَنْ؟ فَلَجْلَجَ فَزَجَرَاهُ وَ قَالا: ثُمَّ مَنْ؟ فَسَكَتَ... فَضَرَبَاهُ بِعَمُودِ نَارٍ فَأَلْهَبَا قَبْرَهُ عَلَيْهِ إِلَى يَوْمِ الْقِيَامَةِ.",
-    "narrator": "Al-Hasan ibn Ali al-Washsha from Imam al-Rida (as)",
+    "narrator": "Al-Hasan ibn Ali al-Washsha from Imam al-Reza (as)",
     "reference": "Al-Manaqib, Vol. 4, p. 337; Bihar al-Anwar, Vol. 49, p. 58"
   },
   {
     "id": 20,
     "imam": "الإمام الرضا عليه السلام",
-    "imamEn": "Imam Rida (as)",
+    "imamEn": "Imam Reza (as)",
     "slug": "rida",
-    "hadith": "Ibrahim ibn Sahl asked Imam al-Rida (a.s.): 'What are the signs of the Imam according to you?' Ibrahim said: 'That he informs of unseen matters, gives life to the dead, and causes death by Allah's leave.' The Imam (a.s.) replied: 'I indeed do this by Allah's decree. You carry five dinars, and your wife who died a year ago has just now been brought back to life to remain with you another year, that you may know without doubt I am the designated Imam.' Ibrahim returned to find his wife alive at home, praising Allah.",
+    "hadith": "Ibrahim ibn Sahl asked Imam al-Reza (a.s.): 'What are the signs of the Imam according to you?' Ibrahim said: 'That he informs of unseen matters, gives life to the dead, and causes death by Allah's leave.' The Imam (a.s.) replied: 'I indeed do this by Allah's decree. You carry five dinars, and your wife who died a year ago has just now been brought back to life to remain with you another year, that you may know without doubt I am the designated Imam.' Ibrahim returned to find his wife alive at home, praising Allah.",
     "hadithAr": "فَقَالَ: أَنَا أَفْعَلُ، أَمَّا الَّذِي مَعَكَ فَخَمْسَةُ دَنَانِيرَ، وَ أَمَّا أَهْلُكَ فَإِنَّهَا مَاتَتْ مُنْذُ سَنَةٍ وَ قَدْ أَحْيَيْتُهَا السَّاعَةَ وَ أَتْرُكُهَا مَعَكَ سَنَةً أُخْرَى، ثُمَّ أَقْبِضُهَا إِلَيَّ لِتَعْلَمَ أَنِّي إِمَامٌ بِلاَ خِلاَفٍ.",
-    "narrator": "Ibrahim ibn Sahl from Imam al-Rida (as)",
+    "narrator": "Ibrahim ibn Sahl from Imam al-Reza (as)",
     "reference": "Dalail al-Imamah, p. 364"
   },
   {
@@ -214,9 +214,9 @@ var HADITHS = [
     "imam": "الإمام الجواد عليه السلام",
     "imamEn": "Imam Jawad (as)",
     "slug": "jawad",
-    "hadith": "Abu Yahya al-San'ani narrates: I was in the presence of Imam al-Rida (a.s.) when his infant son, Abu Ja'far Imam al-Taqi (a.s.), was brought forward. Imam al-Rida (a.s.) declared: 'This newborn is the one such that no child has been born with greater blessing (Barakah) upon our Shi'a than him.'",
+    "hadith": "Abu Yahya al-San'ani narrates: I was in the presence of Imam al-Reza (a.s.) when his infant son, Abu Ja'far Imam al-Taqi (a.s.), was brought forward. Imam al-Reza (a.s.) declared: 'This newborn is the one such that no child has been born with greater blessing (Barakah) upon our Shi'a than him.'",
     "hadithAr": "هَذَا الْمَوْلُودُ الَّذِي لَمْ يُولَدْ مَوْلُودٌ أَعْظَمَ بَرَكَةً عَلَى شِيعَتِنَا مِنْهُ.",
-    "narrator": "Abu Yahya al-San'ani from Imam al-Rida (as)",
+    "narrator": "Abu Yahya al-San'ani from Imam al-Reza (as)",
     "reference": "Al-Kafi, Vol. 1, p. 321"
   },
   {
@@ -292,11 +292,11 @@ var HADITHS = [
   {
     "id": 30,
     "imam": "الإمام الرضا عليه السلام",
-    "imamEn": "Imam Rida (as)",
+    "imamEn": "Imam Reza (as)",
     "slug": "rida",
-    "hadith": "When al-Ma'mun asked Imam al-Rida (a.s.) for the greatest merit of Amir al-Mu'minin (a.s.) in the Qur'an, the Imam cited the Verse of Mubahala (3:61): 'The Messenger of Allah summoned al-Hasan and al-Husayn as his sons, Fatima as his women, and Ali as his own Nafs (Self). As no creature is superior to the Prophet (s.a.w.a.), no one can be superior to the one who is his Self by the decree of Allah.'",
+    "hadith": "When al-Ma'mun asked Imam al-Reza (a.s.) for the greatest merit of Amir al-Mu'minin (a.s.) in the Qur'an, the Imam cited the Verse of Mubahala (3:61): 'The Messenger of Allah summoned al-Hasan and al-Husayn as his sons, Fatima as his women, and Ali as his own Nafs (Self). As no creature is superior to the Prophet (s.a.w.a.), no one can be superior to the one who is his Self by the decree of Allah.'",
     "hadithAr": "قَالَ لَهُ الرِّضَا (عَلَيْهِ السَّلَامُ): فَضِيلَتُهُ فِي الْمُبَاهَلَةِ... فَدَعَا رَسُولُ اللَّهِ الْحَسَنَ وَ الْحُسَيْنَ فَكَانَا ابْنَيْهِ، وَ دَعَا فَاطِمَةَ فَكَانَتْ فِي هَذَا الْمَوْضِعِ نِسَاءَهُ، وَ دَعَا أَمِيرَ الْمُؤْمِنِينَ فَكَانَ نَفْسَهُ بِحُكْمِ اللَّهِ عَزَّ وَ جَلَّ... فَوَجَبَ أَنْ لَا يَكُونَ أَحَدٌ أَفْضَلَ مِنْ نَفْسِ رَسُولِ اللَّهِ.",
-    "narrator": "Imam Ali al-Rida (as)",
+    "narrator": "Imam Ali al-Reza (as)",
     "reference": "Al-Fusul al-Mukhtara, Shaykh al-Mufid, p. 38"
   },
   {
@@ -342,11 +342,11 @@ var HADITHS = [
   {
     "id": 35,
     "imam": "الإمام الرضا عليه السلام",
-    "imamEn": "Imam Rida (as)",
+    "imamEn": "Imam Reza (as)",
     "slug": "rida",
-    "hadith": "Imam al-Rida (a.s.) said: 'Whoever remembers our affliction and weeps over what was committed against us shall be with us in our rank on the Day of Resurrection. Whoever remembers our tragedy, and weeps and causes others to weep, his eyes shall not weep on the Day when eyes weep. And whoever sits in a gathering wherein our affair is revived, his heart shall not die on the Day when hearts die.'",
+    "hadith": "Imam al-Reza (a.s.) said: 'Whoever remembers our affliction and weeps over what was committed against us shall be with us in our rank on the Day of Resurrection. Whoever remembers our tragedy, and weeps and causes others to weep, his eyes shall not weep on the Day when eyes weep. And whoever sits in a gathering wherein our affair is revived, his heart shall not die on the Day when hearts die.'",
     "hadithAr": "مَنْ تَذَكَّرَ مُصَابَنَا وَ بَكَى لِمَا ارْتُكِبَ مِنَّا كَانَ مَعَنَا فِي دَرَجَتِنَا يَوْمَ الْقِيَامَةِ، وَ مَنْ ذُكِّرَ بِمُصَابَنَا فَبَكَى وَ أَبْكَى لَمْ تَبْكِ عَيْنُهُ يَوْمَ تَبْكِي الْعُيُونُ، وَ مَنْ جَلَسَ مَجْلِساً يُحْيَا فِيهِ أَمْرُنَا لَمْ يَمُتْ قَلْبُهُ يَوْمَ تَمُوتُ الْقُلُوبُ.",
-    "narrator": "Imam Ali al-Rida (as)",
+    "narrator": "Imam Ali al-Reza (as)",
     "reference": "Behaar al-Anwaar, Vol. 44, p. 278, h. 1; Amali al-Saduq"
   },
   {
